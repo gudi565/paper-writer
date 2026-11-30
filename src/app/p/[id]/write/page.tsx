@@ -241,7 +241,7 @@ export default function Write() {
             {MODES.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
           <button onClick={() => setInsertRef(!insertRef)} className="px-2.5 py-1.5 text-xs rounded-lg border border-stone-300 hover:border-stone-500">引用</button>
-          {!aiOn && <span className="text-[11px] text-stone-400">AI 未配置（设置→AI 配置），其余功能不受影响</span>}
+          {!aiOn && <Link href="/settings" className="text-[11px] text-blue-600 underline underline-offset-2 hover:text-blue-800">🔑 填你自己的 API Key 启用 AI →</Link>}
           {busy && <span className="text-xs text-amber-600">AI 处理中…</span>}
           <span className="ml-auto text-xs text-stone-400">{content.replace(/\s/g, '').length} 字</span>
         </div>

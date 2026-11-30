@@ -2,8 +2,16 @@
 
 **辅助思考与表达，不代写**——本地优先的论文写作工具：文献管理、大纲搭建、分节写作、AI 润色（可按校规关闭）、版本留痕、合规自查、自证材料包导出。
 
+> ## 🔑 用你自己的 API Key，数据不出你的电脑
+>
+> 本工具**不内置、不代管任何 AI 服务**——AI 功能需要你在「设置」页填入**自己的 API Key**（DeepSeek / OpenAI / Claude / 本地 Ollama 均可）。
+> - Key 只保存在**你本机**的数据库里，代码仓库里没有任何密钥
+> - AI 调用从**你的电脑直接发给服务商**，本工具没有服务器、不经手任何数据
+> - 没有 Key 也完全能用：文献管理、大纲、分节写作、合规自查等本地功能不受影响
+>
+> 👉 启动后打开 **`设置 → AI 配置`**，一分钟配好。详见下方[配置 AI（可选）](#配置-ai可选)。
+
 - **数据 100% 在本机**：论文、文献、版本历史存在本机 SQLite，不上传、不收录进任何比对库
-- **API Key 只存本机**：AI 服务（DeepSeek/OpenAI/Claude/本地 Ollama）的密钥保存在你电脑的数据库里，调用从你的电脑直接发给服务商，无中间服务器
 - **写作过程留痕**：版本快照 + AI 使用台账，被 AI 检测误判时可导出自证材料包申诉
 
 ## 快速开始（约 5 分钟）
@@ -29,17 +37,23 @@ npm run dev
 
 打开浏览器访问 **http://localhost:3000**，输入论文题目点「开始创作」即可。
 
-### 配置 AI（可选）
+### 配置 AI（可选，推荐）
 
-不配置 AI 也能完整使用文献管理、大纲、分节写作、合规自查等全部本地功能。要用 AI 辅助（润色/起草/框架生成）：
+AI 辅助功能（润色 / 初稿起草 / 要点框架生成）需要**你自己的 API Key**。没有 Key 也完全能用：文献管理、大纲、分节写作、合规自查等本地功能不受影响。
 
-1. 打开 http://localhost:3000/settings
-2. 服务商选「OpenAI 兼容」，Base URL 填服务商地址（如 DeepSeek：`https://api.deepseek.com/v1`），模型名填 `deepseek-chat`，API Key 填你在服务商后台获取的密钥
-3. 点「测试连接」确认，然后保存
+**配置步骤（1 分钟）**：
 
-也支持 Anthropic Claude（服务商选 Anthropic），或完全本地的 Ollama（Base URL 填 `http://localhost:11434/v1`，模型名如 `qwen2.5:7b`）。
+1. 打开 **http://localhost:3000/settings → AI 配置**
+2. 按下表填写，点「测试连接」看到 ✅ 后保存
 
-> 你的 API Key 只保存在本机数据库（`data/paperwriter.db`），不会出现在代码、日志或任何网络请求的第三方里。
+| 服务商 | 获取 Key | 填写方式 |
+|---|---|---|
+| **DeepSeek**（推荐，便宜好用） | [platform.deepseek.com](https://platform.deepseek.com/) 注册 → API Keys | 服务商选「OpenAI 兼容」；Base URL `https://api.deepseek.com/v1`；模型 `deepseek-chat` |
+| **OpenAI** | [platform.openai.com](https://platform.openai.com/) | 服务商选「OpenAI 兼容」；Base URL 留空；模型如 `gpt-4o-mini` |
+| **Anthropic Claude** | [console.anthropic.com](https://console.anthropic.com/) | 服务商选「Anthropic」；模型如 `claude-sonnet-4-5` |
+| **本地 Ollama**（免费、完全离线） | [ollama.com](https://ollama.com/) 下载安装后 `ollama pull qwen2.5:7b` | 服务商选「OpenAI 兼容」；Base URL `http://localhost:11434/v1`；模型 `qwen2.5:7b`；Key 随便填一个非空值 |
+
+> 🔒 **你的 Key 只保存在本机数据库（`data/paperwriter.db`）**——不在代码里、不上传、不经过任何中间服务器。AI 调用是你的电脑直接请求服务商。
 
 ## 功能一览
 

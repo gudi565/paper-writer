@@ -53,11 +53,13 @@ export default function Home() {
   const [type, setType] = useState('course')
   const [creating, setCreating] = useState(false)
   const [showTpl, setShowTpl] = useState<string | null>(null)
+  const [aiConfigured, setAiConfigured] = useState<boolean | null>(null)
   const router = useRouter()
 
   useEffect(() => {
     fetch('/api/projects').then(r => r.json()).then(setProjects)
     fetch('/api/stats').then(r => r.json()).then(setStats).catch(() => {})
+    fetch('/api/settings').then(r => r.json()).then(s => setAiConfigured(s.ai_provider !== 'none')).catch(() => {})
   }, [])
 
   const create = async () => {
@@ -101,6 +103,15 @@ export default function Home() {
       {/* Hero：选题引导 */}
       <section className="bg-white border-b border-stone-200">
         <div className="max-w-3xl mx-auto px-6 py-14 text-center">
+          {aiConfigured === false && (
+            <Link href="/settings" className="block mb-5 bg-blue-50 border border-blue-300 rounded-xl px-4 py-3 text-left hover:bg-blue-100 transition group">
+              <div className="flex items-center gap-2 text-sm font-semibold text-blue-800">
+                🔑 还没配置 AI —— 点这里填你自己的 API Key
+                <span className="group-hover:translate-x-0.5 transition">→</span>
+              </div>
+              <p className="text-xs text-blue-600 mt-1">用你自己的 DeepSeek / OpenAI / Claude / Ollama Key，只存本机、直连服务商。不配也能用：文献、大纲、写作、自查全部本地功能不受影响。</p>
+            </Link>
+          )}
           <h1 className="text-3xl font-bold text-stone-800 mb-2">把论文想清楚，再写明白</h1>
           <p className="text-sm text-stone-500 mb-8">输入题目，先搭结构、备文献、分节写——AI 只做教练，不做枪手</p>
           <div className="bg-white border border-stone-300 rounded-2xl p-2 shadow-sm flex flex-col sm:flex-row gap-2">
